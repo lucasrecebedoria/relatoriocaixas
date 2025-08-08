@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Relatórios</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+</head>
+<body>
+    <h1 style="text-align:center; color:#90EE90; margin-top:20px;">Relatório Diário de Caixas</h1>
+
+    <div id="login-container" class="card">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Email" />
+        <input type="password" id="password" placeholder="Senha" />
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <div id="app" style="display:none;">
+        <header>
+            <h1>Sistema de Relatórios</h1>
+            <button onclick="logout()">Sair</button>
+        </header>
+
+        <section id="relatorios-section">
+            <h2>Relatórios</h2>
+            <div id="form-container" class="card" style="display:none;">
+                <h3>Novo Relatório</h3>
+                <input type="email" id="target-email" placeholder="Email do usuário" />
+                <input type="date" id="data" />
+                <input type="number" id="valor-deixado" placeholder="Valor deixado" />
+                <input type="number" id="sobra-falta" placeholder="Sobra/Falta" />
+                <textarea id="observacoes" placeholder="Observações"></textarea>
+                <button onclick="salvarRelatorio()">Salvar</button>
+            </div>
+            <div id="lista-relatorios"></div>
+        </section>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
