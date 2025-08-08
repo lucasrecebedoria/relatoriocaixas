@@ -41,3 +41,15 @@ button {
 button:hover {
     background-color: #76c776;
 }
+.signup-card {
+  margin-top: 20px;
+  border: 1px solid #444;
+  background-color: #2a2a2a;
+  padding: 20px;
+  border-radius: 8px;
+}
+.signup-card h2 {
+  color: #90EE90;
+  text-align: center;
+  margin-bottom: 10px;
+}

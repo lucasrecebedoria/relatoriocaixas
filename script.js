@@ -11,6 +11,23 @@ function login(){
     .catch(err => alert(err.message));
 }
 
+<div class="card signup-card">
+  <h2>Criar nova conta</h2>
+  <input type="email" id="signup-email" placeholder="Email" />
+  <input type="password" id="signup-password" placeholder="Senha" />
+  <button onclick="signup()">Cadastrar</button>
+</div>
+
+<script>
+function signup() {
+  const email = document.getElementById('signup-email').value;
+  const password = document.getElementById('signup-password').value;
+  firebase.auth().createUserWithEmailAndPassword(email, password)
+    .then(() => alert('Conta criada com sucesso! Você já pode entrar.'))
+    .catch(err => alert('Erro ao cadastrar: ' + err.message));
+}
+</script>
+
 function logout(){
     auth.signOut().then(() => location.reload());
 }
